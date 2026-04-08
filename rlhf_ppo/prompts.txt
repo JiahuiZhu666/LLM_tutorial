@@ -1,0 +1,3 @@
+Explain how PPO differs from TRPO in reinforcement learning.
+Why do we train a reward model before PPO in RLHF?
+Describe the role of KL penalty in RLHF.

@@ -1,0 +1,60 @@
+defaults:
+  - ppo_trainer
+  - _self_
+
+data:
+  tokenizer: ${actor_rollout_ref.model.path}
+  train_files: data/rlhf/train.parquet
+  val_files: data/rlhf/val.parquet
+  prompt_key: prompt
+  max_prompt_length: 512
+  max_response_length: 256
+  train_batch_size: 32
+  val_batch_size: 32
+
+actor_rollout_ref:
+  model:
+    path: Qwen/Qwen2.5-0.5B-Instruct
+  actor:
+    strategy: fsdp
+    ppo_mini_batch_size: 32
+    ppo_micro_batch_size_per_gpu: 4
+    use_kl_loss: true
+    kl_loss_coef: 0.02
+    optim:
+      lr: 1e-6
+  ref:
+    strategy: fsdp
+  rollout:
+    name: vllm
+    temperature: 1.0
+    top_k: 50
+    prompt_length: ${data.max_prompt_length}
+    response_length: ${data.max_response_length}
+
+critic:
+  enable: true
+  strategy: fsdp
+  model:
+    path: ${actor_rollout_ref.model.path}
+  optim:
+    lr: 5e-6
+
+reward_model:
+  enable: true
+  strategy: fsdp
+  model:
+    input_tokenizer: ${actor_rollout_ref.model.path}
+    path: outputs/reward_model
+
+algorithm:
+  adv_estimator: gae
+  gamma: 1.0
+  lam: 1.0
+  clip_ratio: 0.2
+  use_kl_in_reward: true
+
+trainer:
+  total_epochs: 1
+  logger: ["console"]
+  default_local_dir: outputs/verl_ppo

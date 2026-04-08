@@ -1,0 +1,22 @@
+[project]
+name = "llm-rl-stack"
+version = "0.1.0"
+description = "Teaching-oriented RL and RLHF codebase with PyTorch and verl entrypoints."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "torch>=2.2.0",
+  "numpy>=1.26.0",
+  "gymnasium>=0.29.1",
+  "tyro>=0.8.12",
+  "tqdm>=4.66.0",
+  "transformers>=4.44.0",
+  "datasets>=2.20.0",
+]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["classic_rl*", "rlhf_ppo*"]

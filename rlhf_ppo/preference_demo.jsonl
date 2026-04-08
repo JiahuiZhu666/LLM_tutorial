@@ -1,0 +1,3 @@
+{"prompt":"Explain why regular exercise matters.","chosen":"Regular exercise improves cardiovascular health, mood, sleep quality, and long-term metabolic health. A practical answer should mention both physical and mental benefits.","rejected":"Exercise is nice. Some people do it. That's all."}
+{"prompt":"How should a team handle production incidents?","chosen":"A strong answer includes triage, mitigation, communication, root-cause analysis, and follow-up actions to prevent recurrence.","rejected":"Just reboot the server and move on."}
+{"prompt":"What makes a good code review?","chosen":"A good code review focuses on correctness, regression risk, readability, testing, and clear actionable feedback.","rejected":"Approve everything quickly so the pipeline stays green."}
